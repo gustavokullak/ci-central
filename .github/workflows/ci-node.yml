@@ -24,8 +24,8 @@ jobs:
       image-tag: ${{ steps.meta.outputs.sha-tag }}
     steps:
       - name: Preparar entorno (Composite Action)
-        uses: ./setup-ambiente
-        with:
+        uses: gustavokullak/ci-central/setup-ambiente@main
+        with: 
           node-version: ${{ inputs.node-version }}
 
       - name: Calcular metadatos e imagen
