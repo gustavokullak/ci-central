@@ -1,0 +1,20 @@
+name: 'Setup Ambiente Node'
+description: 'Checkout del código y configuración de Node.js con caché de dependencias'
+
+inputs:
+  node-version:
+    description: 'Versión de Node.js'
+    required: false
+    default: '20'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Checkout del código
+      uses: actions/checkout@v4
+
+    - name: Configurar Node.js y caché npm
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ inputs.node-version }}
+        cache: 'npm'
